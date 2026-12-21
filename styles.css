@@ -388,15 +388,16 @@ h3 {
 
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: clamp(24px, 4.4vw, 60px);
-  align-items: center;
+  align-items: start;
   padding: clamp(28px, 4vw, 44px) 0;
   border-top: 1px solid var(--rule);
 }
 .project:first-of-type { border-top: 1px solid var(--rule-strong); }
 .project:last-of-type { border-bottom: 1px solid var(--rule); }
 
+.project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) 320px; }
 .project:nth-of-type(even) .project-media { order: 2; }
 
 .project-media {
@@ -405,7 +406,8 @@ h3 {
   overflow: hidden;
   background: var(--paper-2);
   box-shadow: var(--shadow);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 390 / 844;
+  width: 100%;
 }
 .project-media img {
   width: 100%;
@@ -422,19 +424,47 @@ h3 {
     var(--paper-2);
   box-shadow: none;
 }
-.plain-inner { text-align: center; padding: 24px; }
+.plain-inner { padding: 30px 26px; text-align: center; }
 .plain-word {
   margin: 0;
-  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  font-size: 2.4rem;
   letter-spacing: -0.04em;
   font-weight: 560;
   color: var(--accent);
 }
-.plain-note {
-  margin: 10px 0 0;
+.plain-sub {
+  margin: 10px auto 0;
+  max-width: 22ch;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.plain-stack {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.plain-stack li {
   font-family: var(--mono);
-  font-size: .72rem;
-  letter-spacing: .1em;
+  font-size: .7rem;
+  letter-spacing: .04em;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.plain-note {
+  margin: 26px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.6;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -619,9 +649,9 @@ h3 {
 
 @media (max-width: 900px) {
   .about-grid { grid-template-columns: 1fr; }
-  .project { grid-template-columns: 1fr; gap: 22px; }
+  .project { grid-template-columns: 1fr; gap: 24px; }
   .project:nth-of-type(even) .project-media { order: 0; }
-  .project-media { aspect-ratio: 16 / 10; }
+  .project-media { max-width: min(320px, 62vw); margin-inline: auto; }
   .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
 }
