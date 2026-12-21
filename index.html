@@ -13,7 +13,7 @@
 <meta property="og:description" content="Backend .NET developer in Alexandria, Egypt. C#, ASP.NET Core, Entity Framework Core and SQL Server, with React and Next.js on the frontend.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -204,16 +204,18 @@
       <article class="project">
                 <div class="project-media">
           <div class="gallery" style="--frame: 1600 / 648" role="group" aria-label="Nidaa screenshots" tabindex="0">
-            <figure class="shot" id="nidaa-1"><img src="assets/img/nidaa-1.jpg" width="1600" height="648" alt="The notifications page: unread alerts in a list, each with the mosque it concerns and when it arrived, beside the admin sidebar." loading="lazy" decoding="async"></figure>
-            <figure class="shot" id="nidaa-2"><img src="assets/img/nidaa-2.jpg" width="1600" height="648" alt="The imam requests page: one request open with the applicant's details and contact number, and the decision panel underneath." loading="lazy" decoding="async"></figure>
-            <figure class="shot" id="nidaa-3"><img src="assets/img/nidaa-3.jpg" width="1600" height="648" alt="The reports page: open reports as cards, each with the mosque, the reason and the open or reject actions." loading="lazy" decoding="async"></figure>
-            <figure class="shot" id="nidaa-4"><img src="assets/img/nidaa-4.jpg" width="1600" height="648" alt="The imam requests page again in dark mode, showing the same request, its details and the decision panel." loading="lazy" decoding="async"></figure>
+            <figure class="shot" id="nidaa-1"><img src="assets/img/nidaa-1.jpg" width="1600" height="648" alt="The dashboard home: a greeting header, four counters for imam requests, open reports and pending reviews, and a seven-day activity chart." loading="lazy" decoding="async"></figure>
+            <figure class="shot" id="nidaa-2"><img src="assets/img/nidaa-2.jpg" width="1600" height="648" alt="The notifications page: unread alerts in a list, each with the mosque it concerns and when it arrived, beside the admin sidebar." loading="lazy" decoding="async"></figure>
+            <figure class="shot" id="nidaa-3"><img src="assets/img/nidaa-3.jpg" width="1600" height="648" alt="The imam requests page: one request open with the applicant's details and contact number, and the decision panel underneath." loading="lazy" decoding="async"></figure>
+            <figure class="shot" id="nidaa-4"><img src="assets/img/nidaa-4.jpg" width="1600" height="648" alt="The reports page: open reports as cards, each with the mosque, the reason and the open or reject actions." loading="lazy" decoding="async"></figure>
+            <figure class="shot" id="nidaa-5"><img src="assets/img/nidaa-5.jpg" width="1600" height="648" alt="The imam requests page again in dark mode, showing the same request, its details and the decision panel." loading="lazy" decoding="async"></figure>
           </div>
           <ul class="thumbs" aria-label="Nidaa screenshots">
-            <li><a href="#nidaa-1" aria-label="Screenshot 1 of 4"><img src="assets/img/nidaa-1.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
-            <li><a href="#nidaa-2" aria-label="Screenshot 2 of 4"><img src="assets/img/nidaa-2.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
-            <li><a href="#nidaa-3" aria-label="Screenshot 3 of 4"><img src="assets/img/nidaa-3.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
-            <li><a href="#nidaa-4" aria-label="Screenshot 4 of 4"><img src="assets/img/nidaa-4.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
+            <li><a href="#nidaa-1" aria-label="Screenshot 1 of 5"><img src="assets/img/nidaa-1.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
+            <li><a href="#nidaa-2" aria-label="Screenshot 2 of 5"><img src="assets/img/nidaa-2.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
+            <li><a href="#nidaa-3" aria-label="Screenshot 3 of 5"><img src="assets/img/nidaa-3.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
+            <li><a href="#nidaa-4" aria-label="Screenshot 4 of 5"><img src="assets/img/nidaa-4.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
+            <li><a href="#nidaa-5" aria-label="Screenshot 5 of 5"><img src="assets/img/nidaa-5.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
           </ul>
         </div>
 <div class="project-body">
@@ -294,6 +296,13 @@
     <p class="footer-note">Hand-written HTML and CSS. No trackers, no cookies, no third-party requests.</p>
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot, full size">
+  <button type="button" class="lightbox-close" aria-label="Close full-size screenshot">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <img alt="">
+</div>
 
 <script>
 // Project galleries: one screenshot per card, swipe it or use the arrows and dots.
@@ -387,6 +396,62 @@
     }, { passive: true });
 
     paint(0);
+  });
+})();
+
+// Click a slide to see the full screenshot. The overlay only appears on demand, so card layout never moves.
+(function () {
+  var lb = document.getElementById('lightbox');
+  if (!lb) return;
+  var img = lb.querySelector('img');
+  var closeBtn = lb.querySelector('.lightbox-close');
+  var opener = null, downX = 0, downY = 0, dragged = false;
+
+  document.addEventListener('pointerdown', function (e) {
+    downX = e.clientX; downY = e.clientY; dragged = false;
+  }, true);
+  document.addEventListener('pointermove', function (e) {
+    if (Math.abs(e.clientX - downX) > 8 || Math.abs(e.clientY - downY) > 8) dragged = true;
+  }, true);
+
+  function open(shot) {
+    var thumb = shot.querySelector('img');
+    if (!thumb) return;
+    opener = shot.closest('.gallery') || shot;
+    img.src = thumb.currentSrc || thumb.src;
+    img.alt = thumb.alt || 'Screenshot';
+    lb.classList.add('is-open');
+    document.body.classList.add('lb-open');
+    centerScroll();
+    if (!img.complete) img.addEventListener('load', centerScroll, { once: true });
+    closeBtn.focus();
+  }
+
+  function centerScroll() {
+    window.requestAnimationFrame(function () {
+      var spare = lb.scrollWidth - lb.clientWidth;
+      if (spare > 2) lb.scrollLeft = spare / 2;
+    });
+  }
+
+  function close() {
+    lb.classList.remove('is-open');
+    document.body.classList.remove('lb-open');
+    if (opener && opener.focus) opener.focus();
+  }
+
+  document.addEventListener('click', function (e) {
+    var shot = e.target.closest && e.target.closest('.shot');
+    if (!shot) return;
+    if (dragged) { dragged = false; return; }
+    e.preventDefault();
+    open(shot);
+  });
+
+  closeBtn.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('is-open')) { e.preventDefault(); close(); }
   });
 })();
 </script>
