@@ -140,7 +140,9 @@
 
       <article class="project project--wide">
         <div class="project-media">
-          <img src="assets/img/sahabat-masjid.jpg" width="1200" height="579" alt="The Sahabat Masjid login page: the site header with Home, About us, Tenders, Projects, Mosques and Contact Us, a login form with Continue with Google, and the hero reading Together towards improving the houses of Allah." loading="lazy" decoding="async">
+          <div class="gallery" style="--frame: 1200 / 579" role="group" aria-label="Sahabat Masjid screenshots" tabindex="0">
+            <figure class="shot" id="sahabat-1"><img src="assets/img/sahabat-masjid-1.jpg" width="1200" height="579" alt="The Sahabat Masjid login page: the site header with Home, About us, Tenders, Projects, Mosques and Contact Us, a login form with Continue with Google, and the hero reading Together towards improving the houses of Allah." loading="lazy" decoding="async"></figure>
+          </div>
         </div>
         <div class="project-body">
           <p class="project-kicker">Product · Mdarj</p>
@@ -163,7 +165,9 @@
 
       <article class="project">
         <div class="project-media">
-          <img src="assets/img/sahlahospital.jpg" width="600" height="1298" alt="The Sahla Hospital homepage on a phone: the hospital header, a doctor photograph, the booking headline and the Book Now button." loading="lazy" decoding="async">
+          <div class="gallery" style="--frame: 600 / 1298" role="group" aria-label="Sahla Hospital screenshots" tabindex="0">
+            <figure class="shot" id="hospital-1"><img src="assets/img/sahlahospital-1.jpg" width="600" height="1298" alt="The Sahla Hospital homepage on a phone: the hospital header, a doctor photograph, the booking headline and the Book Now button." loading="lazy" decoding="async"></figure>
+          </div>
         </div>
         <div class="project-body">
           <p class="project-kicker">Product · Sahla Hospital</p>
@@ -273,5 +277,19 @@
   </div>
 </footer>
 
+<script>
+// Project galleries: a thumbnail scrolls its strip to the chosen screenshot.
+// Without this script the thumbnails are ordinary in-page links and still work.
+document.querySelectorAll('.thumbs a').forEach(function (link) {
+  link.addEventListener('click', function (event) {
+    var target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ inline: 'start', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', link.getAttribute('href'));
+  });
+});
+</script>
 </body>
 </html>
