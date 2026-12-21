@@ -13,7 +13,7 @@
 <meta property="og:description" content="Backend .NET developer in Alexandria, Egypt. C#, ASP.NET Core, Entity Framework Core and SQL Server, with React and Next.js on the frontend.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -287,18 +287,99 @@
 </footer>
 
 <script>
-// Project galleries: a thumbnail scrolls its strip to the chosen screenshot.
-// Without this script the thumbnails are ordinary in-page links and still work.
-document.querySelectorAll('.thumbs a').forEach(function (link) {
-  link.addEventListener('click', function (event) {
-    var target = document.querySelector(link.getAttribute('href'));
-    if (!target) return;
-    event.preventDefault();
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ inline: 'start', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
-    history.replaceState(null, '', link.getAttribute('href'));
+// Project galleries: one screenshot per card, swipe it or use the arrows and dots.
+// The dots and arrows are built here, so with scripting off the thumbnail links stay in charge.
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.project-media').forEach(function (media) {
+    var gallery = media.querySelector('.gallery');
+    if (!gallery) return;
+
+    var slides = gallery.querySelectorAll('.shot');
+    var thumbs = media.querySelector('.thumbs');
+    if (thumbs) thumbs.parentNode.removeChild(thumbs);
+    if (slides.length < 2) return;
+
+    var name = (gallery.getAttribute('aria-label') || 'Screenshot').replace(/\s*screenshots$/i, '');
+    var total = slides.length;
+
+    function nearest() {
+      return Math.round(gallery.scrollLeft / Math.max(1, gallery.clientWidth));
+    }
+
+    var bar = document.createElement('div');
+    bar.className = 'carousel-bar';
+    var dots = document.createElement('div');
+    dots.className = 'carousel-dots';
+    dots.setAttribute('role', 'group');
+    dots.setAttribute('aria-label', 'Choose a screenshot');
+    bar.appendChild(dots);
+    media.appendChild(bar);
+
+    var buttons = [];
+    for (var i = 0; i < total; i++) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', 'Screenshot ' + (i + 1) + ' of ' + total);
+      (function (n) {
+        dot.addEventListener('click', function () { show(n); });
+      })(i);
+      dots.appendChild(dot);
+      buttons.push(dot);
+    }
+
+    function makeNav(cls, label, path) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'carousel-nav ' + cls;
+      b.setAttribute('aria-label', label);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + path +
+        '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      media.appendChild(b);
+      return b;
+    }
+    var prev = makeNav('carousel-nav--prev', 'Previous screenshot', 'M15 5l-7 7 7 7');
+    var next = makeNav('carousel-nav--next', 'Next screenshot', 'M9 5l7 7-7 7');
+
+    var status = document.createElement('p');
+    status.className = 'visually-hidden';
+    status.setAttribute('aria-live', 'polite');
+    media.appendChild(status);
+
+    function paint(index) {
+      buttons.forEach(function (b, n) {
+        if (n === index) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+      });
+      status.textContent = name + ' screenshot ' + (index + 1) + ' of ' + total;
+    }
+
+    function show(index) {
+      var target = (index + total) % total;
+      gallery.scrollTo({ left: target * gallery.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      paint(target);
+    }
+
+    prev.addEventListener('click', function () { show(nearest() - 1); });
+    next.addEventListener('click', function () { show(nearest() + 1); });
+
+    gallery.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight') { event.preventDefault(); show(nearest() + 1); }
+      else if (event.key === 'ArrowLeft') { event.preventDefault(); show(nearest() - 1); }
+    });
+
+    var queued = false;
+    gallery.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () { queued = false; paint(nearest()); });
+    }, { passive: true });
+
+    paint(0);
   });
-});
+})();
 </script>
 </body>
 </html>
