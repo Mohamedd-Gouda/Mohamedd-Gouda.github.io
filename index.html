@@ -13,7 +13,7 @@
 <meta property="og:description" content="Backend .NET developer in Alexandria, Egypt. C#, ASP.NET Core, Entity Framework Core and SQL Server, with React and Next.js on the frontend.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -425,16 +425,7 @@
     img.alt = thumb.alt || 'Screenshot';
     lb.classList.add('is-open');
     document.body.classList.add('lb-open');
-    centerScroll();
-    if (!img.complete) img.addEventListener('load', centerScroll, { once: true });
     closeBtn.focus();
-  }
-
-  function centerScroll() {
-    window.requestAnimationFrame(function () {
-      var spare = lb.scrollWidth - lb.clientWidth;
-      if (spare > 2) lb.scrollLeft = spare / 2;
-    });
   }
 
   function close() {
