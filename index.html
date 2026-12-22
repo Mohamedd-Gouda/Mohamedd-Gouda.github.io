@@ -2,301 +2,202 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* Decide the theme before the first paint: stored choice first, then the system setting. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Gouda — Backend .NET Developer</title>
 <meta name="description" content="Backend .NET developer in Alexandria, Egypt. C#, ASP.NET Core, Entity Framework Core and SQL Server, with React and Next.js on the frontend.">
 <meta name="author" content="Mohamed Gouda">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f9f5" id="theme-color">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Mohamed Gouda — Backend .NET Developer">
 <meta property="og:description" content="Backend .NET developer in Alexandria, Egypt. C#, ASP.NET Core, Entity Framework Core and SQL Server, with React and Next.js on the frontend.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="preload" href="assets/fonts/jetbrainsmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Mohamed Gouda, home">
-      <span class="brand-mark" aria-hidden="true">MG</span>
-      <span class="brand-name">Mohamed&nbsp;Gouda</span>
-    </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="header-mail" href="mailto:mohamedgouda231@gmail.com">Email me</a>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top"><span class="mark">MG</span><span class="brand-name">Mohamed&nbsp;Gouda</span></a>
+    <nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    <div class="theme-toggle" role="group" aria-label="Colour theme">
+      <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.5 8.5 0 1 1 9.4 3.8a6.7 6.7 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <a class="hd-mail" href="mailto:mohamedgouda231@gmail.com">Email me</a>
   </div>
 </header>
 
 <main id="main">
 
   <section class="hero" id="top">
-    <div class="wrap">
-      <p class="eyebrow">Backend .NET Developer</p>
-      <h1>Mohamed Gouda</h1>
-      <p class="lead">I build backend systems in C# and ASP.NET Core: REST APIs, relational data models in SQL Server, and the layered structure that keeps a codebase readable a year after it ships. I work across the stack in React and Next.js when a feature needs it.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="mailto:mohamedgouda231@gmail.com">Get in touch</a>
-        <a class="btn btn-ghost" href="assets/mohamed-gouda-cv.pdf" download>Download CV</a>
-        <a class="link-arrow" href="https://github.com/Gouda695" target="_blank" rel="noopener noreferrer me">GitHub</a>
-        <a class="link-arrow" href="https://www.linkedin.com/in/mohamed-gouda-213987284" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
+    <div class="wrap hero-grid">
+      <div class="hero-main">
+        <p class="eyebrow"><span class="dot"></span>Backend .NET Developer</p>
+        <h1>Mohamed Gouda</h1>
+        <p class="lead">I build backend systems in C# and ASP.NET Core: REST APIs, relational data models in SQL Server, and the layered structure that keeps a codebase readable a year after it ships. I work across the stack in React and Next.js when a feature needs it.</p>
+        <p class="acts">
+          <a class="btn" href="mailto:mohamedgouda231@gmail.com">Get in touch</a>
+          <a class="btn2" href="assets/mohamed-gouda-cv.pdf" download>Download CV</a>
+          <a class="txt" href="https://github.com/Gouda695" target="_blank" rel="noopener noreferrer me">GitHub</a>
+          <a class="txt" href="https://www.linkedin.com/in/mohamed-gouda-213987284" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
+        </p>
       </div>
-      <dl class="hero-meta">
-        <div><dt>Based in</dt><dd>Alexandria, Egypt</dd></div>
-        <div><dt>Open to</dt><dd>Backend &amp; full-stack .NET roles</dd></div>
-        <div><dt>Languages</dt><dd>Arabic (native) · English (B2)</dd></div>
-      </dl>
+      <aside class="card stats" aria-label="At a glance"><div class="stat"><dt>Based in</dt><dd>Alexandria, Egypt</dd></div><div class="stat"><dt>Open to</dt><dd>Backend &amp; full-stack .NET roles</dd></div><div class="stat"><dt>Languages</dt><dd>Arabic (native) · English (B2)</dd></div></aside>
     </div>
   </section>
 
-  <section class="section" id="about">
+  <section class="sec" id="about">
     <div class="wrap">
-      <div class="section-head">
-        <p class="section-label">01 — About</p>
-        <h2>Backend first, with the frontend when it counts</h2>
-      </div>
-      <div class="about-grid">
-        <div class="prose">
-          <p>I'm a backend developer at <strong>Mdarj</strong> in Alexandria. Day to day that means designing REST APIs with ASP.NET Core, modelling relational data with Entity Framework Core and SQL Server, and implementing JWT authentication and role-based authorization. I care about the unglamorous parts that keep software predictable: clear boundaries between layers, validation at the edges, and queries that still hold up once the tables grow.</p>
-          <p>I trained at <strong>Route</strong> on ASP.NET Core MVC and Web API, where I built a Talabat-style delivery API end to end, and earlier at <strong>AMIT Learning</strong> on the frontend side. I graduated from Pharos University in Alexandria in 2025, and since then I've worked on production systems: a mosque management and donation platform, a hospital booking and lab-results backend, and a mosque announcements product at Mdarj where I work in both Next.js and ASP.NET Core 9.</p>
-        </div>
-        <dl class="facts">
-          <div><dt>Currently</dt><dd>Backend .NET Developer, Mdarj<br><span class="dim">Mar 2026 — present</span></dd></div>
-          <div><dt>Focus</dt><dd>ASP.NET Core, EF Core, SQL Server, clean architecture</dd></div>
-          <div><dt>Education</dt><dd>BSc Computer Science &amp; AI, Pharos University<br><span class="dim">GPA 3.21 / 4.0 · 2021–2025</span></dd></div>
-          <div><dt>Relocation</dt><dd>Ready to relocate</dd></div>
-        </dl>
+      <div class="sec-head"><p class="num">01 — About</p><h2>Backend first, with the frontend when it counts</h2></div>
+      <div class="about">
+        <div class="prose"><p>I'm a backend developer at <strong>Mdarj</strong> in Alexandria. Day to day that means designing REST APIs with ASP.NET Core, modelling relational data with Entity Framework Core and SQL Server, and implementing JWT authentication and role-based authorization. I care about the unglamorous parts that keep software predictable: clear boundaries between layers, validation at the edges, and queries that still hold up once the tables grow.</p><p>I trained at <strong>Route</strong> on ASP.NET Core MVC and Web API, where I built a Talabat-style delivery API end to end, and earlier at <strong>AMIT Learning</strong> on the frontend side. I graduated from Pharos University in Alexandria in 2025, and since then I've worked on production systems: a mosque management and donation platform, a hospital booking and lab-results backend, and a mosque announcements product at Mdarj where I work in both Next.js and ASP.NET Core 9.</p></div>
+        <dl class="card facts"><div><dt>Currently</dt><dd>Backend .NET Developer, Mdarj<span class='dim'>Mar 2026 — present</span></dd></div><div><dt>Focus</dt><dd>ASP.NET Core, EF Core, SQL Server, clean architecture</dd></div><div><dt>Education</dt><dd>BSc Computer Science &amp; AI, Pharos University<span class='dim'>GPA 3.21 / 4.0 · 2021–2025</span></dd></div><div><dt>Relocation</dt><dd>Ready to relocate</dd></div></dl>
       </div>
     </div>
   </section>
 
-  <section class="section" id="experience">
+  <section class="sec" id="experience">
     <div class="wrap">
-      <div class="section-head">
-        <p class="section-label">02 — Experience</p>
-        <h2>Where I've worked</h2>
-      </div>
-      <ol class="timeline">
-        <li class="job">
-          <div class="job-meta">
-            <p class="job-dates">Mar 2026 — Present</p>
-            <p class="job-org">Mdarj</p>
-            <p class="job-place">Alexandria, Egypt</p>
-          </div>
+      <div class="sec-head"><p class="num">02 — Experience</p><h2>Where I've worked</h2></div>
+      <ol class="jobs"><li class="job">
+          <div class="job-side"><span class="tag">Mar 2026 — Present</span></div>
           <div class="job-body">
-            <h3>Backend .NET Developer</h3>
-            <ul>
-              <li>Design and build RESTful APIs with ASP.NET Core Web API and C#, following clean architecture and SOLID principles.</li>
-              <li>Model, query and optimise SQL Server databases through Entity Framework Core.</li>
-              <li>Implement JWT authentication and authorization, with repository and unit-of-work patterns.</li>
-              <li>Build Nidaa, a mosque announcements product, across the Next.js/React frontend and the ASP.NET Core 9 backend.</li>
-            </ul>
+            <h3>Mdarj <span class="role">Backend .NET Developer</span></h3>
+            <p class="place">Alexandria, Egypt</p>
+            <ul><li>Design and build RESTful APIs with ASP.NET Core Web API and C#, following clean architecture and SOLID principles.</li><li>Model, query and optimise SQL Server databases through Entity Framework Core.</li><li>Implement JWT authentication and authorization, with repository and unit-of-work patterns.</li><li>Build Nidaa, a mosque announcements product, across the Next.js/React frontend and the ASP.NET Core 9 backend.</li></ul>
           </div>
-        </li>
-        <li class="job">
-          <div class="job-meta">
-            <p class="job-dates">Jul 2024 — Oct 2024</p>
-            <p class="job-org">Route Training</p>
-            <p class="job-place">Alexandria, Egypt</p>
-          </div>
+        </li><li class="job">
+          <div class="job-side"><span class="tag">Jul 2024 — Oct 2024</span></div>
           <div class="job-body">
-            <h3>Backend .NET Developer (Trainee)</h3>
-            <ul>
-              <li>Built an MVC application and a full Talabat-style delivery API with ASP.NET Core, C#, LINQ and Entity Framework Core.</li>
-              <li>Worked with layered architecture, database-first and code-first modelling, and REST API design.</li>
-            </ul>
+            <h3>Route Training <span class="role">Backend .NET Developer (Trainee)</span></h3>
+            <p class="place">Alexandria, Egypt</p>
+            <ul><li>Built an MVC application and a full Talabat-style delivery API with ASP.NET Core, C#, LINQ and Entity Framework Core.</li><li>Worked with layered architecture, database-first and code-first modelling, and REST API design.</li></ul>
           </div>
-        </li>
-        <li class="job">
-          <div class="job-meta">
-            <p class="job-dates">Jul 2022 — Oct 2023</p>
-            <p class="job-org">AMIT Learning</p>
-            <p class="job-place">Alexandria, Egypt</p>
-          </div>
+        </li><li class="job">
+          <div class="job-side"><span class="tag">Jul 2022 — Oct 2023</span></div>
           <div class="job-body">
-            <h3>Frontend Developer (Trainee)</h3>
-            <ul>
-              <li>Built a browser-based game and a personal portfolio with HTML, CSS, JavaScript, React and Bootstrap.</li>
-            </ul>
+            <h3>AMIT Learning <span class="role">Frontend Developer (Trainee)</span></h3>
+            <p class="place">Alexandria, Egypt</p>
+            <ul><li>Built a browser-based game and a personal portfolio with HTML, CSS, JavaScript, React and Bootstrap.</li></ul>
           </div>
-        </li>
-      </ol>
+        </li></ol>
     </div>
   </section>
 
-  <section class="section" id="projects">
+  <section class="sec" id="projects">
     <div class="wrap">
-      <div class="section-head">
-        <p class="section-label">03 — Projects</p>
-        <h2>Things I've shipped</h2>
-      </div>
-
-      <article class="project">
-                <div class="project-media">
-          <div class="gallery" style="--frame: 1200 / 750" role="group" aria-label="Sahabat Masjid screenshots" tabindex="0">
-            <figure class="shot" id="sahabat-1"><img src="assets/img/sahabat-masjid-1.jpg" width="1200" height="750" alt="Sahabat Masjid home page: the Arabic site header above a hadith set over a photo of a mosque courtyard." loading="lazy" decoding="async"></figure>
-            <figure class="shot" id="sahabat-2"><img src="assets/img/sahabat-masjid-2.jpg" width="1200" height="750" alt="The projects page: mosque projects as cards with photos, raised-of-target amounts, progress bars and a donate button." loading="lazy" decoding="async"></figure>
-            <figure class="shot" id="sahabat-3"><img src="assets/img/sahabat-masjid-3.jpg" width="1200" height="750" alt="A project detail dialog showing the description, target and raised amounts, dates, a donation amount field and share links." loading="lazy" decoding="async"></figure>
-          </div>
-          <ul class="thumbs" aria-label="Sahabat Masjid screenshots">
-            <li><a href="#sahabat-1" aria-label="Screenshot 1 of 3"><img src="assets/img/sahabat-masjid-1.jpg" width="1200" height="750" alt="" loading="lazy" decoding="async"></a></li>
-            <li><a href="#sahabat-2" aria-label="Screenshot 2 of 3"><img src="assets/img/sahabat-masjid-2.jpg" width="1200" height="750" alt="" loading="lazy" decoding="async"></a></li>
-            <li><a href="#sahabat-3" aria-label="Screenshot 3 of 3"><img src="assets/img/sahabat-masjid-3.jpg" width="1200" height="750" alt="" loading="lazy" decoding="async"></a></li>
-          </ul>
-        </div>
-<div class="project-body">
-          <p class="project-kicker">Product · Mdarj</p>
+      <div class="sec-head"><p class="num">03 — Projects</p><h2>Things I've shipped</h2></div>
+      <div class="projects"><article class="card project">
+        <div class="project-media"><div class="g" data-gallery role="group" aria-label="Sahabat Masjid screenshots">
+        <button type="button" class="g-main" aria-label="Open full-size screenshot">
+          <img src="assets/img/sahabat-masjid-1.jpg" width="1200" height="750" alt="Sahabat Masjid home page: the Arabic site header above a hadith set over a photo of a mosque courtyard." loading="lazy" decoding="async">
+        </button>
+        <div class="g-thumbs"><button type="button" class="g-thumb is-on" data-src="assets/img/sahabat-masjid-1.jpg" data-alt="Sahabat Masjid home page: the Arabic site header above a hadith set over a photo of a mosque courtyard."><img src="assets/img/sahabat-masjid-1.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="g-thumb" data-src="assets/img/sahabat-masjid-2.jpg" data-alt="The projects page: mosque projects as cards with photos, raised-of-target amounts, progress bars and a donate button."><img src="assets/img/sahabat-masjid-2.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="g-thumb" data-src="assets/img/sahabat-masjid-3.jpg" data-alt="A project detail dialog showing the description, target and raised amounts, dates, a donation amount field and share links."><img src="assets/img/sahabat-masjid-3.jpg" alt="" loading="lazy" decoding="async"></button></div>
+      </div></div>
+        <div class="project-body">
+          <p class="kicker">Product · Mdarj</p>
           <h3>Sahabat Masjid</h3>
-          <p class="project-summary">A mosque management and donation platform used in production, with separate workflows for admins, association managers, imams, contractors and donors.</p>
-          <ul>
-            <li>Donation and project funding with category-scoped wallets, ledger transactions, automatic funding cascades, commissions, refunds and auditing.</li>
-            <li>Full project lifecycle: mosque onboarding, project approval, contractor bidding, offer selection, execution and completion.</li>
-            <li>Layered backend with controllers, services, repositories, DTOs, AutoMapper, FluentValidation, unit of work and centralised authorization.</li>
-          </ul>
-          <ul class="chips" aria-label="Stack">
-            <li>ASP.NET Core 9</li><li>C#</li><li>EF Core</li><li>SQL Server</li><li>JWT / Identity</li><li>SignalR</li><li>Hangfire</li>
-          </ul>
-          <p class="project-links">
-            <a class="link-arrow" href="https://sahabat-masjid.com/id" target="_blank" rel="noopener noreferrer">sahabat-masjid.com</a>
-            <a class="link-arrow" href="https://apps.apple.com/id/app/sahabat-masjid/id6841398162" target="_blank" rel="noopener noreferrer">App Store</a>
-          </p>
+          <p class="summary">A mosque management and donation platform used in production, with separate workflows for admins, association managers, imams, contractors and donors.</p>
+          <ul class="points"><li>Donation and project funding with category-scoped wallets, ledger transactions, automatic funding cascades, commissions, refunds and auditing.</li><li>Full project lifecycle: mosque onboarding, project approval, contractor bidding, offer selection, execution and completion.</li><li>Layered backend with controllers, services, repositories, DTOs, AutoMapper, FluentValidation, unit of work and centralised authorization.</li></ul>
+          <ul class="pills"><li>ASP.NET Core 9</li><li>C#</li><li>EF Core</li><li>SQL Server</li><li>JWT / Identity</li><li>SignalR</li><li>Hangfire</li></ul>
+          <p class="links"><a class="btn-sm" href="https://sahabat-masjid.com/id" target="_blank" rel="noopener noreferrer">sahabat-masjid.com</a><a class="btn-sm" href="https://apps.apple.com/id/app/sahabat-masjid/id6841398162" target="_blank" rel="noopener noreferrer">App Store</a></p>
         </div>
-      </article>
-
-      <article class="project">
-                <div class="project-media">
-          <div class="gallery" style="--frame: 1200 / 750" role="group" aria-label="Sahla Hospital screenshots" tabindex="0">
-            <figure class="shot" id="hospital-1"><img src="assets/img/sahlahospital-1.jpg" width="1200" height="750" alt="Sahla Hospital home page: the hero with Book Now and Watch Video, and the Find A Doctor search box." loading="lazy" decoding="async"></figure>
-            <figure class="shot" id="hospital-2"><img src="assets/img/sahlahospital-2.jpg" width="1200" height="750" alt="The Services page, with home care, emergency department and intensive care cards." loading="lazy" decoding="async"></figure>
-            <figure class="shot" id="hospital-3"><img src="assets/img/sahlahospital-3.jpg" width="1200" height="750" alt="The Lab page: a View Test Result form for a test ID, and the newsletter signup." loading="lazy" decoding="async"></figure>
-          </div>
-          <ul class="thumbs" aria-label="Sahla Hospital screenshots">
-            <li><a href="#hospital-1" aria-label="Screenshot 1 of 3"><img src="assets/img/sahlahospital-1.jpg" width="1200" height="750" alt="" loading="lazy" decoding="async"></a></li>
-            <li><a href="#hospital-2" aria-label="Screenshot 2 of 3"><img src="assets/img/sahlahospital-2.jpg" width="1200" height="750" alt="" loading="lazy" decoding="async"></a></li>
-            <li><a href="#hospital-3" aria-label="Screenshot 3 of 3"><img src="assets/img/sahlahospital-3.jpg" width="1200" height="750" alt="" loading="lazy" decoding="async"></a></li>
-          </ul>
-        </div>
-<div class="project-body">
-          <p class="project-kicker">Product · Sahla Hospital</p>
+      </article><article class="card project">
+        <div class="project-media"><div class="g" data-gallery role="group" aria-label="Hospital Management System screenshots">
+        <button type="button" class="g-main" aria-label="Open full-size screenshot">
+          <img src="assets/img/sahlahospital-1.jpg" width="1200" height="750" alt="Sahla Hospital home page: the hero with Book Now and Watch Video, and the Find A Doctor search box." loading="lazy" decoding="async">
+        </button>
+        <div class="g-thumbs"><button type="button" class="g-thumb is-on" data-src="assets/img/sahlahospital-1.jpg" data-alt="Sahla Hospital home page: the hero with Book Now and Watch Video, and the Find A Doctor search box."><img src="assets/img/sahlahospital-1.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="g-thumb" data-src="assets/img/sahlahospital-2.jpg" data-alt="The Services page, with home care, emergency department and intensive care cards."><img src="assets/img/sahlahospital-2.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="g-thumb" data-src="assets/img/sahlahospital-3.jpg" data-alt="The Lab page: a View Test Result form for a test ID, and the newsletter signup."><img src="assets/img/sahlahospital-3.jpg" alt="" loading="lazy" decoding="async"></button></div>
+      </div></div>
+        <div class="project-body">
+          <p class="kicker">Product · Sahla Hospital</p>
           <h3>Hospital Management System</h3>
-          <p class="project-summary">The backend behind <a href="https://sahlahospital.com" target="_blank" rel="noopener noreferrer">sahlahospital.com</a>: appointments, lab results and live patient monitoring.</p>
-          <ul>
-            <li>Patient appointment booking, lab result retrieval, and real-time heart monitoring through a smartwatch integration.</li>
-            <li>Admin modules for nurses and managers: schedules, doctor records and patient feedback dashboards.</li>
-            <li>An AI chatbot and live wearable alerts for critical health conditions.</li>
-          </ul>
-          <ul class="chips" aria-label="Stack">
-            <li>ASP.NET Core Web API</li><li>C#</li><li>SQL Server</li><li>EF Core</li><li>Firebase</li><li>Flutter</li><li>Angular</li>
-          </ul>
-          <p class="project-links">
-            <a class="link-arrow" href="https://sahlahospital.com" target="_blank" rel="noopener noreferrer">sahlahospital.com</a>
-          </p>
+          <p class="summary">The backend behind <a href="https://sahlahospital.com" target="_blank" rel="noopener noreferrer">sahlahospital.com</a>: appointments, lab results and live patient monitoring.</p>
+          <ul class="points"><li>Patient appointment booking, lab result retrieval, and real-time heart monitoring through a smartwatch integration.</li><li>Admin modules for nurses and managers: schedules, doctor records and patient feedback dashboards.</li><li>An AI chatbot and live wearable alerts for critical health conditions.</li></ul>
+          <ul class="pills"><li>ASP.NET Core Web API</li><li>C#</li><li>SQL Server</li><li>EF Core</li><li>Firebase</li><li>Flutter</li><li>Angular</li></ul>
+          <p class="links"><a class="btn-sm" href="https://sahlahospital.com" target="_blank" rel="noopener noreferrer">sahlahospital.com</a></p>
         </div>
-      </article>
-
-      <article class="project">
-                <div class="project-media">
-          <div class="gallery" style="--frame: 1600 / 648" role="group" aria-label="Nidaa screenshots" tabindex="0">
-            <figure class="shot" id="nidaa-1"><img src="assets/img/nidaa-1.jpg" width="1600" height="648" alt="The dashboard home: a greeting header, four counters for imam requests, open reports and pending reviews, and a seven-day activity chart." loading="lazy" decoding="async"></figure>
-            <figure class="shot" id="nidaa-2"><img src="assets/img/nidaa-2.jpg" width="1600" height="648" alt="The notifications page: unread alerts in a list, each with the mosque it concerns and when it arrived, beside the admin sidebar." loading="lazy" decoding="async"></figure>
-            <figure class="shot" id="nidaa-3"><img src="assets/img/nidaa-3.jpg" width="1600" height="648" alt="The imam requests page: one request open with the applicant's details and contact number, and the decision panel underneath." loading="lazy" decoding="async"></figure>
-            <figure class="shot" id="nidaa-4"><img src="assets/img/nidaa-4.jpg" width="1600" height="648" alt="The reports page: open reports as cards, each with the mosque, the reason and the open or reject actions." loading="lazy" decoding="async"></figure>
-            <figure class="shot" id="nidaa-5"><img src="assets/img/nidaa-5.jpg" width="1600" height="648" alt="The imam requests page again in dark mode, showing the same request, its details and the decision panel." loading="lazy" decoding="async"></figure>
-          </div>
-          <ul class="thumbs" aria-label="Nidaa screenshots">
-            <li><a href="#nidaa-1" aria-label="Screenshot 1 of 5"><img src="assets/img/nidaa-1.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
-            <li><a href="#nidaa-2" aria-label="Screenshot 2 of 5"><img src="assets/img/nidaa-2.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
-            <li><a href="#nidaa-3" aria-label="Screenshot 3 of 5"><img src="assets/img/nidaa-3.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
-            <li><a href="#nidaa-4" aria-label="Screenshot 4 of 5"><img src="assets/img/nidaa-4.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
-            <li><a href="#nidaa-5" aria-label="Screenshot 5 of 5"><img src="assets/img/nidaa-5.jpg" width="1600" height="648" alt="" loading="lazy" decoding="async"></a></li>
-          </ul>
-        </div>
-<div class="project-body">
-          <p class="project-kicker">Product · Mdarj</p>
+      </article><article class="card project">
+        <div class="project-media"><div class="g" data-gallery role="group" aria-label="Nidaa screenshots">
+        <button type="button" class="g-main" aria-label="Open full-size screenshot">
+          <img src="assets/img/nidaa-1.jpg" width="1600" height="648" alt="The dashboard home: a greeting header, four counters for imam requests, open reports and pending reviews, and a seven-day activity chart." loading="lazy" decoding="async">
+        </button>
+        <div class="g-thumbs"><button type="button" class="g-thumb is-on" data-src="assets/img/nidaa-1.jpg" data-alt="The dashboard home: a greeting header, four counters for imam requests, open reports and pending reviews, and a seven-day activity chart."><img src="assets/img/nidaa-1.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="g-thumb" data-src="assets/img/nidaa-2.jpg" data-alt="The notifications page: unread alerts in a list, each with the mosque it concerns and when it arrived, beside the admin sidebar."><img src="assets/img/nidaa-2.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="g-thumb" data-src="assets/img/nidaa-3.jpg" data-alt="The imam requests page: one request open with the applicant's details and contact number, and the decision panel underneath."><img src="assets/img/nidaa-3.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="g-thumb" data-src="assets/img/nidaa-4.jpg" data-alt="The reports page: open reports as cards, each with the mosque, the reason and the open or reject actions."><img src="assets/img/nidaa-4.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="g-thumb" data-src="assets/img/nidaa-5.jpg" data-alt="The imam requests page again in dark mode, showing the same request, its details and the decision panel."><img src="assets/img/nidaa-5.jpg" alt="" loading="lazy" decoding="async"></button></div>
+      </div></div>
+        <div class="project-body">
+          <p class="kicker">Product · Mdarj</p>
           <h3>Nidaa</h3>
-          <p class="project-summary">Funeral prayer announcements and mosque news, built and maintained at Mdarj with me on both sides of the API.</p>
-          <ul>
-            <li>Frontend pages, dashboards, forms and reusable components in Next.js and React, wired to the backend REST APIs.</li>
-            <li>Backend endpoints in ASP.NET Core 9 covering authentication, authorization, business logic, notifications and database integration.</li>
-          </ul>
-          <ul class="chips" aria-label="Stack">
-            <li>Next.js</li><li>React</li><li>ASP.NET Core 9</li><li>C#</li><li>EF Core</li><li>SQL Server</li>
-          </ul>
-          <p class="project-links">
-            <a class="link-arrow" href="http://153.92.1.49:3012/login" target="_blank" rel="noopener noreferrer">Nidaa</a>
-          </p>
+          <p class="summary">Funeral prayer announcements and mosque news, built and maintained at Mdarj with me on both sides of the API.</p>
+          <ul class="points"><li>Frontend pages, dashboards, forms and reusable components in Next.js and React, wired to the backend REST APIs.</li><li>Backend endpoints in ASP.NET Core 9 covering authentication, authorization, business logic, notifications and database integration.</li></ul>
+          <ul class="pills"><li>Next.js</li><li>React</li><li>ASP.NET Core 9</li><li>C#</li><li>EF Core</li><li>SQL Server</li></ul>
+          <p class="links"><a class="btn-sm" href="http://153.92.1.49:3012/login" target="_blank" rel="noopener noreferrer">Nidaa</a></p>
         </div>
-      </article>
-
-      <p class="projects-note">These are production products, so their source is private. What is public lives on <a href="https://github.com/Gouda695" target="_blank" rel="noopener noreferrer me">github.com/Gouda695</a>.</p>
+      </article></div>
+      <p class="proj-note">These are production products, so their source is private. What is public lives on <a href="https://github.com/Gouda695" target="_blank" rel="noopener noreferrer me">github.com/Gouda695</a>.</p>
     </div>
   </section>
 
-  <section class="section" id="skills">
+  <section class="sec" id="skills">
     <div class="wrap">
-      <div class="section-head">
-        <p class="section-label">04 — Skills</p>
-        <h2>What I work with</h2>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-group">
+      <div class="sec-head"><p class="num">04 — Skills</p><h2>What I work with</h2></div>
+      <div class="skills"><div class="card skill">
           <h3>Backend</h3>
-          <ul class="chips"><li>ASP.NET Core Web API</li><li>C#</li><li>LINQ</li><li>Entity Framework Core</li><li>REST API design</li><li>MVC</li><li>Dependency injection</li><li>Repository &amp; unit of work</li><li>Clean architecture</li></ul>
-        </div>
-        <div class="skill-group">
+          <ul class="pills"><li>ASP.NET Core Web API</li><li>C#</li><li>LINQ</li><li>Entity Framework Core</li><li>REST API design</li><li>MVC</li><li>Dependency injection</li><li>Repository &amp; unit of work</li><li>Clean architecture</li></ul>
+        </div><div class="card skill">
           <h3>Data &amp; auth</h3>
-          <ul class="chips"><li>SQL Server</li><li>MySQL</li><li>Firebase</li><li>Schema design</li><li>Query optimisation</li><li>JWT</li><li>Role-based authorization</li><li>ASP.NET Core Identity</li></ul>
-        </div>
-        <div class="skill-group">
+          <ul class="pills"><li>SQL Server</li><li>MySQL</li><li>Firebase</li><li>Schema design</li><li>Query optimisation</li><li>JWT</li><li>Role-based authorization</li><li>ASP.NET Core Identity</li></ul>
+        </div><div class="card skill">
           <h3>Frontend</h3>
-          <ul class="chips"><li>React</li><li>Next.js</li><li>JavaScript</li><li>TypeScript</li><li>HTML &amp; CSS</li><li>REST integration</li></ul>
-        </div>
-        <div class="skill-group">
+          <ul class="pills"><li>React</li><li>Next.js</li><li>JavaScript</li><li>TypeScript</li><li>HTML &amp; CSS</li><li>REST integration</li></ul>
+        </div><div class="card skill">
           <h3>Tools</h3>
-          <ul class="chips"><li>Git &amp; GitHub</li><li>Postman</li><li>Visual Studio</li><li>VS Code</li><li>Linux</li><li>Docker (basics)</li><li>AWS (basics)</li></ul>
-        </div>
-        <div class="skill-group">
+          <ul class="pills"><li>Git &amp; GitHub</li><li>Postman</li><li>Visual Studio</li><li>VS Code</li><li>Linux</li><li>Docker (basics)</li><li>AWS (basics)</li></ul>
+        </div><div class="card skill">
           <h3>Other languages</h3>
-          <ul class="chips"><li>Python</li><li>JavaScript</li><li>Dart</li><li>Java</li><li>C</li><li>C++</li></ul>
-        </div>
-        <div class="skill-group">
+          <ul class="pills"><li>Python</li><li>JavaScript</li><li>Dart</li><li>Java</li><li>C</li><li>C++</li></ul>
+        </div><div class="card skill">
           <h3>Ways of working</h3>
-          <ul class="chips"><li>AI-assisted development (Claude)</li><li>Code review</li><li>API contracts with frontend &amp; mobile teams</li></ul>
-        </div>
-      </div>
+          <ul class="pills"><li>AI-assisted development (Claude)</li><li>Code review</li><li>API contracts with frontend &amp; mobile teams</li></ul>
+        </div></div>
     </div>
   </section>
 
-  <section class="section section-contact" id="contact">
+  <section class="sec" id="contact">
     <div class="wrap">
-      <div class="section-head">
-        <p class="section-label">05 — Contact</p>
+      <div class="card contact">
+        <p class="num">05 — Contact</p>
         <h2>Looking for a backend developer?</h2>
-      </div>
-      <p class="contact-lead">I'm open to backend and full-stack .NET roles in Egypt, the Gulf, or remote. The fastest way to reach me is email.</p>
-      <a class="contact-mail" href="mailto:mohamedgouda231@gmail.com">mohamedgouda231@gmail.com</a>
-      <div class="contact-grid">
-        <div><p class="contact-label">Phone</p><a href="tel:+201018506912">+20 101 850 6912</a></div>
-        <div><p class="contact-label">GitHub</p><a href="https://github.com/Gouda695" target="_blank" rel="noopener noreferrer me">github.com/Gouda695</a></div>
-        <div><p class="contact-label">LinkedIn</p><a href="https://www.linkedin.com/in/mohamed-gouda-213987284" target="_blank" rel="noopener noreferrer me">linkedin.com/in/mohamed-gouda-213987284</a></div>
-        <div><p class="contact-label">CV</p><a href="assets/mohamed-gouda-cv.pdf" download>Download PDF</a></div>
+        <p class="contact-lead">I'm open to backend and full-stack .NET roles in Egypt, the Gulf, or remote. The fastest way to reach me is email.</p>
+        <a class="contact-mail" href="mailto:mohamedgouda231@gmail.com">mohamedgouda231@gmail.com</a>
+        <div class="contact-grid"><a class="c-item" href="tel:+201018506912"><span>Phone</span><strong>+20 101 850 6912</strong></a><a class="c-item" href="https://github.com/Gouda695"><span>GitHub</span><strong>github.com/Gouda695</strong></a><a class="c-item" href="https://www.linkedin.com/in/mohamed-gouda-213987284"><span>LinkedIn</span><strong>linkedin.com/in/mohamed-gouda-213987284</strong></a><a class="c-item" href="assets/mohamed-gouda-cv.pdf"><span>CV</span><strong>Download PDF</strong></a></div>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
+<footer class="ft">
+  <div class="wrap ft-in">
     <p>© 2026 Mohamed Gouda · Alexandria, Egypt</p>
-    <p class="footer-note">Hand-written HTML and CSS. No trackers, no cookies, no third-party requests.</p>
+    <p>Hand-written HTML and CSS. No trackers, no cookies, no third-party requests.</p>
   </div>
 </footer>
 
@@ -308,145 +209,79 @@
 </div>
 
 <script>
-// Project galleries: one screenshot per card, swipe it or use the arrows and dots.
-// The dots and arrows are built here, so with scripting off the thumbnail links stay in charge.
-(function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  document.querySelectorAll('.project-media').forEach(function (media) {
-    var gallery = media.querySelector('.gallery');
-    if (!gallery) return;
-
-    var slides = gallery.querySelectorAll('.shot');
-    var thumbs = media.querySelector('.thumbs');
-    if (thumbs) thumbs.parentNode.removeChild(thumbs);
-    if (slides.length < 2) return;
-
-    var name = (gallery.getAttribute('aria-label') || 'Screenshot').replace(/\s*screenshots$/i, '');
-    var total = slides.length;
-
-    function nearest() {
-      return Math.round(gallery.scrollLeft / Math.max(1, gallery.clientWidth));
-    }
-
-    var bar = document.createElement('div');
-    bar.className = 'carousel-bar';
-    var dots = document.createElement('div');
-    dots.className = 'carousel-dots';
-    dots.setAttribute('role', 'group');
-    dots.setAttribute('aria-label', 'Choose a screenshot');
-    bar.appendChild(dots);
-    media.appendChild(bar);
-
-    var buttons = [];
-    for (var i = 0; i < total; i++) {
-      var dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'carousel-dot';
-      dot.setAttribute('aria-label', 'Screenshot ' + (i + 1) + ' of ' + total);
-      (function (n) {
-        dot.addEventListener('click', function () { show(n); });
-      })(i);
-      dots.appendChild(dot);
-      buttons.push(dot);
-    }
-
-    function makeNav(cls, label, path) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'carousel-nav ' + cls;
-      b.setAttribute('aria-label', label);
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + path +
-        '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      media.appendChild(b);
-      return b;
-    }
-    var prev = makeNav('carousel-nav--prev', 'Previous screenshot', 'M15 5l-7 7 7 7');
-    var next = makeNav('carousel-nav--next', 'Next screenshot', 'M9 5l7 7-7 7');
-
-    var status = document.createElement('p');
-    status.className = 'visually-hidden';
-    status.setAttribute('aria-live', 'polite');
-    media.appendChild(status);
-
-    function paint(index) {
-      buttons.forEach(function (b, n) {
-        if (n === index) b.setAttribute('aria-current', 'true');
-        else b.removeAttribute('aria-current');
-      });
-      status.textContent = name + ' screenshot ' + (index + 1) + ' of ' + total;
-    }
-
-    function show(index) {
-      var target = (index + total) % total;
-      gallery.scrollTo({ left: target * gallery.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
-      paint(target);
-    }
-
-    prev.addEventListener('click', function () { show(nearest() - 1); });
-    next.addEventListener('click', function () { show(nearest() + 1); });
-
-    gallery.addEventListener('keydown', function (event) {
-      if (event.key === 'ArrowRight') { event.preventDefault(); show(nearest() + 1); }
-      else if (event.key === 'ArrowLeft') { event.preventDefault(); show(nearest() - 1); }
-    });
-
-    var queued = false;
-    gallery.addEventListener('scroll', function () {
-      if (queued) return;
-      queued = true;
-      window.requestAnimationFrame(function () { queued = false; paint(nearest()); });
-    }, { passive: true });
-
-    paint(0);
-  });
-})();
-
-// Click a slide to see the full screenshot. The overlay only appears on demand, so card layout never moves.
 (function () {
   var lb = document.getElementById('lightbox');
-  if (!lb) return;
-  var img = lb.querySelector('img');
-  var closeBtn = lb.querySelector('.lightbox-close');
-  var opener = null, downX = 0, downY = 0, dragged = false;
+  var lbImg = lb.querySelector('img');
+  var lbClose = lb.querySelector('.lightbox-close');
 
-  document.addEventListener('pointerdown', function (e) {
-    downX = e.clientX; downY = e.clientY; dragged = false;
-  }, true);
-  document.addEventListener('pointermove', function (e) {
-    if (Math.abs(e.clientX - downX) > 8 || Math.abs(e.clientY - downY) > 8) dragged = true;
-  }, true);
+  document.querySelectorAll('[data-gallery]').forEach(function (g) {
+    var main = g.querySelector('.g-main');
+    var mainImg = main.querySelector('img');
+    var thumbs = Array.prototype.slice.call(g.querySelectorAll('.g-thumb'));
 
-  function open(shot) {
-    var thumb = shot.querySelector('img');
-    if (!thumb) return;
-    opener = shot.closest('.gallery') || shot;
-    img.src = thumb.currentSrc || thumb.src;
-    img.alt = thumb.alt || 'Screenshot';
-    lb.classList.add('is-open');
-    document.body.classList.add('lb-open');
-    closeBtn.focus();
-  }
+    thumbs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        mainImg.src = t.getAttribute('data-src');
+        mainImg.alt = t.getAttribute('data-alt');
+        thumbs.forEach(function (o) { o.classList.toggle('is-on', o === t); });
+      });
+    });
+
+    main.addEventListener('click', function () {
+      lbImg.src = mainImg.src;
+      lbImg.alt = mainImg.alt;
+      lb.classList.add('is-open');
+      document.body.classList.add('lb-open');
+      lbClose.focus();
+    });
+  });
 
   function close() {
     lb.classList.remove('is-open');
     document.body.classList.remove('lb-open');
-    if (opener && opener.focus) opener.focus();
   }
-
-  document.addEventListener('click', function (e) {
-    var shot = e.target.closest && e.target.closest('.shot');
-    if (!shot) return;
-    if (dragged) { dragged = false; return; }
-    e.preventDefault();
-    open(shot);
-  });
-
-  closeBtn.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+  lbClose.addEventListener('click', close);
   lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && lb.classList.contains('is-open')) { e.preventDefault(); close(); }
+    if (e.key === 'Escape' && lb.classList.contains('is-open')) close();
   });
+})();
+</script>
+<script>
+/* Theme toggle: remembers the choice, and follows the system only until the visitor picks. */
+(function () {
+  var root = document.documentElement;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-set-theme]'));
+  var meta = document.getElementById('theme-color');
+  var chosen = false;
+  try { chosen = !!localStorage.getItem('theme'); } catch (e) {}
+
+  function paint(t) {
+    root.setAttribute('data-theme', t);
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-theme') === t));
+    });
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#08090b' : '#f8f9f5');
+  }
+
+  function choose(t) {
+    paint(t);
+    chosen = true;
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { choose(b.getAttribute('data-set-theme')); });
+  });
+
+  paint(root.getAttribute('data-theme') || 'light');
+
+  if (!chosen && window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function (e) { if (!chosen) paint(e.matches ? 'dark' : 'light'); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
 })();
 </script>
 </body>
